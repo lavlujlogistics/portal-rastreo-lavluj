@@ -1,0 +1,83 @@
+/* Portal de Rastreo Lavluj — misma marca que los demás portales Lavluj. */
+:root {
+  --rojo: #b5121b;        /* rojo del logo oficial Lavluj */
+  --rojo-oscuro: #8c0e15;
+  --marino: #10243e;      /* azul marino corporativo */
+  --marino-claro: #1b3a5f;
+  --verde: #1e7d32;
+  --ambar: #b26a00;
+  --ambar-vivo: #d97706;
+  --gris: #5f6368;
+  --borde: #d7dde5;
+  --fondo: #edf0f4;       /* gris azulado corporativo */
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--fondo); color: #202124; }
+
+/* ===== Marca ===== */
+.marca-banda { background: linear-gradient(180deg, var(--marino-claro), var(--marino)); text-align: center; padding: 22px 16px 16px; box-shadow: 0 2px 12px rgba(16,36,62,.35); }
+.logo-banda { width: 320px; max-width: 82vw; height: 96px; object-fit: fill; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.marca-banda .marca-contacto { color: #f3c969; margin: 10px 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .04em; }
+
+/* ===== Contenido (móvil primero) ===== */
+.contenedor { max-width: 560px; margin: 0 auto; padding: 20px 14px 36px; display: flex; flex-direction: column; gap: 16px; }
+.card { background: #fff; border-radius: 14px; box-shadow: 0 10px 34px rgba(16,36,62,.16); padding: 24px 22px 26px; }
+.card h1 { margin: 2px 0 2px; font-size: 1.5rem; color: var(--marino); }
+.card .sub { margin: 0; color: var(--rojo); font-weight: 700; letter-spacing: .08em; font-size: .8rem; }
+.card .desc { color: var(--gris); font-size: .95rem; }
+
+.form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; font-weight: 600; }
+.form input { padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
+.form input:focus { border-color: var(--ambar-vivo); outline: 2px solid rgba(217,119,6,.35); outline-offset: 0; }
+.form .ayuda { color: var(--gris); font-size: .85rem; margin: 2px 0 0; }
+
+.btn { border: 1px solid var(--borde); background: #fff; border-radius: 8px; padding: 12px 16px; cursor: pointer; font: inherit; font-weight: 600; }
+.btn.primario { background: var(--rojo); border-color: var(--rojo); color: #fff; width: 100%; font-size: 1.02rem; }
+.btn.primario:hover { background: var(--rojo-oscuro); }
+.btn.primario:disabled { opacity: .6; cursor: wait; }
+
+.error { color: var(--rojo); font-size: .92rem; margin: 4px 0 0; }
+.ayuda { color: var(--gris); font-size: .85rem; }
+.pie-contacto { text-align: center; color: var(--gris); font-size: .85rem; margin: 0; }
+
+/* ===== Resultado ===== */
+.res-titulo { margin: 0 0 10px; font-size: 1.15rem; color: var(--marino); }
+.res-datos { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.res-datos > div { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px solid #edf0f4; padding-bottom: 6px; }
+.res-datos dt { color: var(--gris); font-size: .88rem; font-weight: 600; }
+.res-datos dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+.estatus-actual { margin-top: 16px; background: #f2f5f8; border: 1px solid var(--borde); border-left: 5px solid var(--ambar-vivo); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.estatus-etiqueta { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.estatus-valor { font-size: 1.2rem; font-weight: 800; color: var(--marino); }
+.estatus-actual.entregado { border-left-color: var(--verde); }
+.estatus-actual.entregado .estatus-valor { color: var(--verde); }
+.estatus-actual.detenido { border-left-color: var(--rojo); background: #fdf0f0; }
+.estatus-actual.detenido .estatus-valor { color: var(--rojo); }
+
+.alerta-detencion { background: #fdf0f0; border: 1px solid var(--rojo); color: var(--rojo-oscuro); border-radius: 10px; padding: 10px 12px; font-size: .92rem; margin-bottom: 14px; }
+
+/* ===== Línea de tiempo ===== */
+.linea-tiempo { list-style: none; margin: 20px 0 0; padding: 0; }
+.linea-tiempo li { position: relative; padding: 0 0 20px 36px; }
+.linea-tiempo li:last-child { padding-bottom: 2px; }
+.linea-tiempo li::before { /* punto */
+  content: ""; position: absolute; left: 5px; top: 2px; width: 15px; height: 15px;
+  border-radius: 50%; background: #fff; border: 3px solid var(--borde); z-index: 1;
+}
+.linea-tiempo li::after { /* línea vertical */
+  content: ""; position: absolute; left: 11.5px; top: 22px; bottom: 0; width: 2px; background: var(--borde);
+}
+.linea-tiempo li:last-child::after { display: none; }
+.linea-tiempo .paso-nombre { font-size: .98rem; color: var(--gris); }
+.linea-tiempo .paso-estado { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gris); }
+
+.linea-tiempo li.completado::before { background: var(--verde); border-color: var(--verde); }
+.linea-tiempo li.completado::after { background: var(--verde); }
+.linea-tiempo li.completado .paso-nombre { color: #202124; }
+.linea-tiempo li.completado .paso-estado { color: var(--verde); }
+
+.linea-tiempo li.actual::before { background: var(--ambar-vivo); border-color: var(--ambar-vivo); box-shadow: 0 0 0 5px rgba(217,119,6,.22); }
+.linea-tiempo li.actual .paso-nombre { color: var(--marino); font-weight: 800; font-size: 1.03rem; }
+.linea-tiempo li.actual .paso-estado { color: var(--ambar); }
