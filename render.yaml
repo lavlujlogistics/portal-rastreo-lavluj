@@ -1,0 +1,16 @@
+# Despliegue en Render (https://render.com) — Web Service SIN disco:
+# el portal no guarda nada; lee Airtable en vivo en cada búsqueda.
+services:
+  - type: web
+    name: portal-rastreo-lavluj
+    env: docker
+    plan: starter        # ~US$7/mes (instancia siempre encendida)
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Token de Airtable de SOLO LECTURA (base Shipment Tracker).
+      # Se captura en el panel de Render (sync: false = Render lo pide al
+      # crear el servicio y nunca vive en el repo).
+      - key: AIRTABLE_TOKEN
+        sync: false
