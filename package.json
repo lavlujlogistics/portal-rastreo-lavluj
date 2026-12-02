@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Portal de Rastreo Lavluj Logistics — el cliente consulta el estatus de su embarque por Manifiesto/Orden, leyendo Airtable en vivo (solo lectura)","engines":{"node":">=18"},"main":"server/index.js","name":"portal-rastreo-lavluj","private":true,"scripts":{"start":"node server/index.js"},"type":"commonjs","version":"1.0.0"}
