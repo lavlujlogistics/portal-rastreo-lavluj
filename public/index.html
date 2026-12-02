@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastrea tu embarque — Lavluj Logistics</title>
+<link rel="icon" href="/lavluj-logo.jpg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<section id="vista">
+  <div class="marca-banda">
+    <img class="logo-banda" src="/lavluj-logo.jpg" alt="Lavluj Logistics">
+    <p class="marca-contacto">Rastreo de embarques</p>
+  </div>
+
+  <main class="contenedor">
+    <div class="card">
+      <h1>Rastrea tu embarque</h1>
+      <p class="sub">LAVLUJ LOGISTICS — SINCE 2013</p>
+      <p class="desc">Escribe el número de <strong>Manifiesto / Orden</strong> de tu embarque para ver dónde va tu producto.</p>
+
+      <form id="form-buscar" class="form">
+        <label>Número de Manifiesto / Orden
+          <input id="input-manifiesto" name="q" type="text" required maxlength="80"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 placeholder="Ej. 41126">
+        </label>
+        <button class="btn primario" type="submit">Rastrear</button>
+        <p class="error" id="error-buscar" role="alert" hidden></p>
+        <p class="ayuda" id="buscando" hidden>Buscando tu embarque…</p>
+      </form>
+    </div>
+
+    <div class="card" id="resultado" hidden>
+      <div class="alerta-detencion" id="alerta-detencion" hidden>
+        ⚠️ <strong>Unidad detenida.</strong> <span id="alerta-detencion-texto"></span>
+      </div>
+
+      <h2 class="res-titulo">Tu embarque</h2>
+      <dl class="res-datos">
+        <div><dt>Manifiesto / Orden</dt><dd id="res-manifiesto"></dd></div>
+        <div><dt>Cliente</dt><dd id="res-cliente"></dd></div>
+        <div id="fila-eco"><dt id="res-eco-etiqueta">No. Eco / Caja</dt><dd id="res-eco"></dd></div>
+        <div><dt>Fecha de carga</dt><dd id="res-fecha"></dd></div>
+        <div id="fila-destino"><dt>Destino</dt><dd id="res-destino"></dd></div>
+        <div id="fila-rampa"><dt>Rampa</dt><dd id="res-rampa"></dd></div>
+        <div id="fila-notas"><dt>Notas</dt><dd id="res-notas"></dd></div>
+      </dl>
+
+      <div class="estatus-actual">
+        <span class="estatus-etiqueta">Estatus actual</span>
+        <span class="estatus-valor" id="res-estatus"></span>
+      </div>
+
+      <ol class="linea-tiempo" id="linea-tiempo"></ol>
+      <p class="ayuda" id="nota-aprox" hidden>La posición en la línea de tiempo es aproximada para este estatus.</p>
+    </div>
+
+    <p class="pie-contacto">¿Dudas con tu embarque? Contacta a <strong>Lavluj Logistics</strong>.</p>
+  </main>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>
